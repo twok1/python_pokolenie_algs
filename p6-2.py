@@ -101,12 +101,32 @@ def adjacent_parity(nums: list):
 # print(adjacent_parity([1, 3, 2, 4, 5]))  
 # print(adjacent_parity([8, 2, 1, 3, 10, 9])) 
 
-def is_possible_to_split(nums: list):
+from typing import List
+
+def is_possible_to_split(nums: List[int]):
     half = len(nums) // 2
     nums = tuple(sorted(nums))
+    mult = nums[0] * nums[-1]
     good = True
-    for i in range(half):
-        good = nums[i] == nums[i + half]
+    for i in range(1, half):
+        good = (nums[i] * nums[-i]) == mult
         if not good:
             return good
     return good
+
+
+from typing import List
+
+def count_divisible_pairs(nums: List[int]):
+    result = counts= 0
+    for i in nums:
+        if i // 13 == i / 13:
+            counts += 1
+            result += len(nums) - counts
+    return result
+
+
+# print(count_divisible_pairs([26, 9, 4, 13]))    # пары: (26, 9), (26, 4), (26, 13), (9, 13), (4, 13)
+# print(count_divisible_pairs([16, 4, 9, 25]))    # подходящих пар нет
+# print(count_divisible_pairs([1]))               # подходящих пар нет
+# print(count_divisible_pairs([13, 26, 1]))       # пары: (1, 26), (1, 13), (13, 26)
