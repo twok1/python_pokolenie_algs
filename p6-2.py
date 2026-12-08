@@ -130,3 +130,16 @@ def count_divisible_pairs(nums: List[int]):
 # print(count_divisible_pairs([16, 4, 9, 25]))    # подходящих пар нет
 # print(count_divisible_pairs([1]))               # подходящих пар нет
 # print(count_divisible_pairs([13, 26, 1]))       # пары: (1, 26), (1, 13), (13, 26)
+
+
+from typing import List
+from collections import Counter
+
+def find_majority_element(nums: List[int]):
+    element = sorted(Counter(nums).items(), key = lambda x: x[1])[-1]
+    return element[0] if element[1] > len(nums) / 2 else -1
+    
+    
+# print(find_majority_element([1, 1, 1, 2, 2]))
+# print(find_majority_element([1, 1, 1, 2, 2, 2, 2, 2]))
+
