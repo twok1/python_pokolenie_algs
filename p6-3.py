@@ -52,3 +52,108 @@ def max_to_min(nums: List[int]):
             nums[i] = minimum
         i += 1
             
+
+def get_oldest(ages: dict):
+    res_name = None
+    res_age = float('-inf')
+    for name, age in ages.items():
+        if age > res_age:
+            res_age, res_name = age, name
+        elif age == res_age:
+            res_name = min(name, res_name)
+    return res_name
+
+
+# print(get_oldest({'Тимур': 31, 'Валерий': 34, 'Артур': 24, 'Анастасия': 28, 'Антон': 21, 'Сослан': 27}))
+# print(get_oldest({'Лариса': 35, 'Антон': 21, 'Сослан': 27, 'Тимур': 31, 'Артур': 41}))
+# print(get_oldest({'Тимур': 31}))
+# print(get_oldest({'Елисей': 49, 'Сидор': 31, 'Василиса': 21, 'Мирон': 40, 'Юрий': 26}))
+
+
+def max_value(strings: list):
+    result = -1
+    for string in strings:
+        if string.isdigit():
+            f = int
+        else:
+            f = len
+        result = max(result, f(string))
+    return result
+
+# print(max_value(['5', 't1m', '4', 'b33g33k', '2']))
+# print(max_value(['7', '10', '13', '4', '2']))
+
+def min_even_digit(num: int):
+    result = float('+inf')
+    while num > 0:
+        sym = num % 10
+        num //= 10
+        if not sym % 2:
+            result = min(result, sym)
+    return -1 if result == float('+inf') else result
+
+
+# print(min_even_digit(1))
+# print(min_even_digit(8))
+# print(min_even_digit(626262))
+# print(min_even_digit(612))
+
+
+def max_digits_sum(nums: list):
+    def sums(val):
+        start_val = val
+        result = 0
+        val = abs(val)
+        while val > 0:
+            result += val % 10
+            val //= 10
+        return (result, start_val)
+    return max(nums, key = sums)
+
+
+# print(max_digits_sum([10, 15, 22, 27, 14, 25]))
+# print(max_digits_sum([10, 15, 1, 51, 6, 11]))
+# print(max_digits_sum([-10, 10]))
+# print(max_digits_sum([50, 0, 14, -2, 22, 41]))
+# print(max_digits_sum([-11]))
+
+
+
+
+
+def max_nearby_product(nums: list):
+    max_comp = float('-inf')
+    for i in range(len(nums) - 1):
+        max_comp = max(max_comp, nums[i] * nums[i+1])
+    return max_comp
+
+
+# print(max_nearby_product([3, 1, 6, 4, -2, -7]))            # 6 и 4
+
+def find_index_of_max(nums: list, reverse: bool=False):
+    index_of_max = 0
+    for num in range(1, len(nums)):
+        if nums[num] > nums[index_of_max] and not reverse:
+            index_of_max = num
+        elif nums[num] >= nums[index_of_max] and reverse:
+            index_of_max = num
+    return index_of_max
+
+
+# print(find_index_of_max([1, 5, 3, 2, 4]))
+# print(find_index_of_max([7], reverse=True))
+# print(find_index_of_max([-1, -1, -1, -1], reverse=True))
+
+
+from collections import Counter
+
+def find_number(nums: list):
+    m = -1 
+    c = Counter(nums)
+    for k, v in c.items():
+        if k == v:
+            m = max(m, k)
+    return m
+    
+# print(find_number([1, 2, 2, 3, 3, 3, 4, 4, 4, 4]))
+
