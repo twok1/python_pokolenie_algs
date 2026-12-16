@@ -157,3 +157,41 @@ def find_number(nums: list):
     
 # print(find_number([1, 2, 2, 3, 3, 3, 4, 4, 4, 4]))
 
+def max_consecutive_ones(nums: list):
+    max_ones = 0
+    this_ones = 0
+    for num in nums:
+        if num == 0:
+            this_ones = 0
+        else:
+            this_ones += 1
+        max_ones = max(max_ones, this_ones)
+    return max_ones
+
+
+# print(max_consecutive_ones([1, 1, 0, 1, 1, 1]))
+# print(max_consecutive_ones([1, 0, 1, 1, 0, 1]))
+# print(max_consecutive_ones([0, 0, 0]))
+
+
+def max_sum(nums: list):
+    result = max(nums)
+    return result if result <= 0 else sum(i for i in nums if i > 0)
+
+
+def find_not_min_max(nums: list):
+    candidate = float('-inf')
+    ma, mi = float('-inf'), float('+inf')
+    for num in nums:
+        if mi < candidate < ma:
+            return candidate
+        ma = max(ma, num)
+        mi = min(mi, num)
+        
+def find_not_min_max(nums: list):
+    ma, mi = max(nums), min(nums)
+    for num in nums:
+        if mi < num < ma:
+            return num
+        
+# print(find_not_min_max([1, 2, 3]))
