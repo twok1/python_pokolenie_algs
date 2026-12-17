@@ -223,7 +223,21 @@ def  max_difference(nums: list):
 # print(max_difference([2, 6, 3, 11]))    # 6 - 2 = 4; 3 - 2 = 1; 11 - 2 = 9; 11 - 6 = 5; 11 - 3 = 8
 # print(max_difference([7, 5, 4, 1]))     # в списке нет подходящих пар
 # print(max_difference([1, 2]))           # 2 - 1 = 1
-print(max_difference([1, 1]))
+# print(max_difference([1, 1]))
 
+
+def get_closest_element(nums: list, target: int):
+    dest, result = float('+inf'), float('-inf')
+    for num in nums:
+        if abs(num - target) < dest:
+            dest = abs(num - target)
+            result = num
+        elif abs(num - target) == dest:
+            result = max(num, result)
+    return result
+
+# print(get_closest_element([1, 2, 3, 4], 5))
+# print(get_closest_element([1, -1, 3], 0))
+# print(get_closest_element([5, 4, 3, 2, 1], 3))
 
 
