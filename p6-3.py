@@ -195,3 +195,35 @@ def find_not_min_max(nums: list):
             return num
         
 # print(find_not_min_max([1, 2, 3]))
+
+def min_difference(num: int):
+    divisors = tuple(i for i in range(1, num+1) if num // i == num / i)
+    result = float('+inf')
+    for i in range(len(divisors)-1):
+        result = min(result, divisors[i+1] - divisors[i])
+        if result == 1:
+            break
+    return result
+    
+
+# print(min_difference(18))
+# print(min_difference(15))
+# print(min_difference(25))
+
+
+def  max_difference(nums: list):
+    result = -1
+    min_val = float('+inf')
+    for i in range(len(nums)-1):
+        min_val = min(nums[i], min_val)
+        result = max(result, nums[i+1] - min_val)
+    return result or -1
+
+# print(max_difference([8, 2, 6, 5]))     # 6 - 2 = 4; 5 - 2 = 3
+# print(max_difference([2, 6, 3, 11]))    # 6 - 2 = 4; 3 - 2 = 1; 11 - 2 = 9; 11 - 6 = 5; 11 - 3 = 8
+# print(max_difference([7, 5, 4, 1]))     # в списке нет подходящих пар
+# print(max_difference([1, 2]))           # 2 - 1 = 1
+print(max_difference([1, 1]))
+
+
+
