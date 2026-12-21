@@ -250,3 +250,47 @@ def steps_to_max(nums: list):
         
 # print(steps_to_max([2, 3, 4]))    # 2 -> 3 -> 4; 3 -> 4
 # print(steps_to_max([3, 2, 3]))    # 2 -> 3
+
+
+def max_divider(nums: list):
+    divider = min(nums)
+    for num in nums:
+        if num // divider != num / divider:
+            return -1
+    return divider
+
+# print(max_divider([8, 16, 20, 4, 12]))
+
+def max_ascending_sum(nums: list):
+    this_sum = 0
+    max_sum = 0
+    prev_num = nums[0]
+    for num in nums:
+        if num <= prev_num:
+            this_sum = 0
+        this_sum += num
+        max_sum = max(max_sum, this_sum)
+        prev_num = num
+    return max_sum
+
+# print(max_ascending_sum([1, 2, 3, 5, 1, 5]))            # 1 + 2 + 3 + 5 = 11; 1 + 5 = 6
+
+def max_sum(nums: list):
+    result = -1
+    this_sum = 0
+    prev_num = 0
+    for num in nums:
+        if num >= 0:
+            this_sum += num
+        elif num < 0:
+            if prev_num:
+                result = max(result, this_sum)
+            prev_num = num
+            this_sum = 0
+    return result
+
+
+# print(max_sum([1, -2, -3, 4]))              # сумма между -2 и -3 равна 0
+# print(max_sum([1, -2, -3, 4]))              # сумма между -2 и -3 равна 0
+# print(max_sum([-1, 2, 3, -5, 6, 7, -8]))    # сумма между -1 и -5 равна 5; сумма между -5 и -8 равна 13
+
