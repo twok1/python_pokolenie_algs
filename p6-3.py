@@ -241,3 +241,12 @@ def get_closest_element(nums: list, target: int):
 # print(get_closest_element([5, 4, 3, 2, 1], 3))
 
 
+def steps_to_max(nums: list):
+    this_max = max(nums)
+    steps = 0
+    for num in nums:
+        steps += this_max - num
+    return steps
+        
+# print(steps_to_max([2, 3, 4]))    # 2 -> 3 -> 4; 3 -> 4
+# print(steps_to_max([3, 2, 3]))    # 2 -> 3
