@@ -294,3 +294,9 @@ def max_sum(nums: list):
 # print(max_sum([1, -2, -3, 4]))              # сумма между -2 и -3 равна 0
 # print(max_sum([-1, 2, 3, -5, 6, 7, -8]))    # сумма между -1 и -5 равна 5; сумма между -5 и -8 равна 13
 
+
+def restore_values(nums: list):
+    min_val = min(nums) // 2
+    for i in range(len(nums)):
+        nums[i] -= min_val
+    return nums
