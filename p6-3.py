@@ -300,3 +300,10 @@ def restore_values(nums: list):
     for i in range(len(nums)):
         nums[i] -= min_val
     return nums
+
+
+def max_sum(pairs: tuple):
+    result = 0
+    alt = 0
+    for pair in pairs:
+        result += max(pair)
